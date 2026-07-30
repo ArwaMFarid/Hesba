@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hesba/core/assets/app_asstes.dart';
 import 'package:hesba/core/localization/manager/locale_cubit.dart';
 import 'package:hesba/core/widget/language_switch.dart';
+import 'package:hesba/feature/auth/presentation/screens/loginscreen.dart';
 import 'package:hesba/feature/onboarding/domain/entities/onboarding_entity.dart';
 import 'package:hesba/generated/l10n.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -62,17 +63,21 @@ class _OnboardingViewState extends State<OnboardingView> {
             Padding(
               padding: const EdgeInsets.only(top: 8.0),
               child: Row(
+                textDirection: TextDirection.ltr,
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  SizedBox(width: MediaQuery.of(context).size.width * .15),
+                  _currentPage == 0
+                      ? LanguageSwitch()
+                      : SizedBox(
+                    width: MediaQuery.of(context).size.width * .15,
+                  ),
                   SizedBox(
                     width: MediaQuery.of(context).size.width * .6,
                     child: Image.asset(AppAsstes.onBoardingLogo),
                   ),
 
-                  _currentPage == 0
-                      ? LanguageSwitch()
-                      : SizedBox(width: MediaQuery.of(context).size.width * .15),
+                  SizedBox(width: MediaQuery.of(context).size.width * .15),
+
                 ],
               ),
             ),
@@ -123,7 +128,10 @@ class _OnboardingViewState extends State<OnboardingView> {
                       curve: Curves.easeInOut,
                     );
                   } else {
-                    // Navigator.pushNamed();
+                    Navigator.pushReplacementNamed(
+                      context,
+                      LoginScreen.routeName,
+                    );
                   }
                 },
                 child: (_currentPage < 2)
@@ -132,7 +140,9 @@ class _OnboardingViewState extends State<OnboardingView> {
               ),
             ),
             _currentPage < 2
-                ? TextButton(onPressed: () {}, child: Text(S.of(context).skip))
+                ? TextButton(onPressed: () {
+                  Navigator.pushReplacementNamed(context, LoginScreen.routeName);
+            }, child: Text(S.of(context).skip))
                 : SizedBox(height: 20),
           ],
         ),

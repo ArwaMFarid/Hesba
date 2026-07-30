@@ -1,0 +1,31 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "hesba-app",
+          "appId": "1:1052319074235:android:93eddbf9b5f68493f5669e",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "hesba-app",
+          "configurations": {
+            "android": "1:1052319074235:android:93eddbf9b5f68493f5669e",
+            "ios": "1:1052319074235:ios:2efa3f32c9412c3df5669e"
+          }
+        }
+      }
+    }
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "ui": {
+      "enabled": true
+    },
+    "singleProjectMode": true
+  }
+}

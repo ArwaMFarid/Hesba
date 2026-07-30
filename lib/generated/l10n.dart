@@ -128,6 +128,266 @@ class S {
   String get skip {
     return Intl.message('Skip', name: 'skip', desc: '', args: []);
   }
+
+  /// `Enter your phone number`
+  String get enter_your_phone_number {
+    return Intl.message(
+      'Enter your phone number',
+      name: 'enter_your_phone_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Phone Number`
+  String get phone_number {
+    return Intl.message(
+      'Phone Number',
+      name: 'phone_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Send OTP`
+  String get send_otp {
+    return Intl.message('Send OTP', name: 'send_otp', desc: '', args: []);
+  }
+
+  /// `Login`
+  String get login {
+    return Intl.message('Login', name: 'login', desc: '', args: []);
+  }
+
+  /// `Register`
+  String get register {
+    return Intl.message('Register', name: 'register', desc: '', args: []);
+  }
+
+  /// `Create Account`
+  String get create_account {
+    return Intl.message(
+      'Create Account',
+      name: 'create_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forget Password`
+  String get forget_password_title {
+    return Intl.message(
+      'Forget Password',
+      name: 'forget_password_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Forget Password?`
+  String get forget_password_question {
+    return Intl.message(
+      'Forget Password?',
+      name: 'forget_password_question',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset Password`
+  String get reset_password {
+    return Intl.message(
+      'Reset Password',
+      name: 'reset_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Already Have Account ?`
+  String get already_have_account {
+    return Intl.message(
+      'Already Have Account ?',
+      name: 'already_have_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Don't Have Account ?`
+  String get dont_have_account {
+    return Intl.message(
+      'Don\'t Have Account ?',
+      name: 'dont_have_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Or`
+  String get or {
+    return Intl.message('Or', name: 'or', desc: '', args: []);
+  }
+
+  /// `Login With Google`
+  String get login_with_google {
+    return Intl.message(
+      'Login With Google',
+      name: 'login_with_google',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name`
+  String get name {
+    return Intl.message('Name', name: 'name', desc: '', args: []);
+  }
+
+  /// `Email`
+  String get email {
+    return Intl.message('Email', name: 'email', desc: '', args: []);
+  }
+
+  /// `Password`
+  String get password {
+    return Intl.message('Password', name: 'password', desc: '', args: []);
+  }
+
+  /// `Re Password`
+  String get re_password {
+    return Intl.message('Re Password', name: 're_password', desc: '', args: []);
+  }
+
+  /// `Enter your email`
+  String get enter_your_email {
+    return Intl.message(
+      'Enter your email',
+      name: 'enter_your_email',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your email`
+  String get email_validation_empty {
+    return Intl.message(
+      'Please enter your email',
+      name: 'email_validation_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid email address`
+  String get email_validation_invalid {
+    return Intl.message(
+      'Invalid email address',
+      name: 'email_validation_invalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your password`
+  String get password_validation_empty {
+    return Intl.message(
+      'Please enter your password',
+      name: 'password_validation_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password must be at least 6 characters`
+  String get password_validation_short {
+    return Intl.message(
+      'Password must be at least 6 characters',
+      name: 'password_validation_short',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Passwords do not match`
+  String get re_password_validation_mismatch {
+    return Intl.message(
+      'Passwords do not match',
+      name: 're_password_validation_mismatch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your name`
+  String get name_validation_empty {
+    return Intl.message(
+      'Please enter your name',
+      name: 'name_validation_empty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reset link has been sent to your email`
+  String get reset_link_sent {
+    return Intl.message(
+      'Reset link has been sent to your email',
+      name: 'reset_link_sent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Invalid email or password.`
+  String get invalid_email_or_password {
+    return Intl.message(
+      'Invalid email or password.',
+      name: 'invalid_email_or_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This user account has been disabled.`
+  String get user_disabled {
+    return Intl.message(
+      'This user account has been disabled.',
+      name: 'user_disabled',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Login failed, please try again later.`
+  String get login_failed {
+    return Intl.message(
+      'Login failed, please try again later.',
+      name: 'login_failed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An unknown error occurred. Please try again later.`
+  String get unknownError {
+    return Intl.message(
+      'An unknown error occurred. Please try again later.',
+      name: 'unknownError',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `An account already exists with the same email address but different sign-in credentials.`
+  String get accountExistsWithDifferentCredential {
+    return Intl.message(
+      'An account already exists with the same email address but different sign-in credentials.',
+      name: 'accountExistsWithDifferentCredential',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

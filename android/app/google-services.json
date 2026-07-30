@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1052319074235",
+    "project_id": "hesba-app",
+    "storage_bucket": "hesba-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1052319074235:android:93eddbf9b5f68493f5669e",
+        "android_client_info": {
+          "package_name": "com.example.hesba"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD7c54BcZmsu5FEfnIUJEk3Nh4TlRmGq9c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

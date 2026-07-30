@@ -62,6 +62,37 @@ class AppTheme {
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: Colors.transparent,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
+
+        hintStyle: const TextStyle(fontSize: 15, color: AppColors.textSecondaryLight),
+
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(200),
+          borderSide: BorderSide(color: AppColors.primarySage, width: 2),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(200),
+          borderSide: BorderSide(color: AppColors.primarySage, width: 2),
+        ),
+
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(200),
+          borderSide: const BorderSide(color: AppColors.primarySage, width: 2),
+        ),
+
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(200),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 2),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(200),
+          borderSide: const BorderSide(color: Colors.redAccent, width: 2),
+        ),
+        errorStyle: const TextStyle(fontSize: 13, color: Colors.redAccent),
+      ),
     );
   }
 }
