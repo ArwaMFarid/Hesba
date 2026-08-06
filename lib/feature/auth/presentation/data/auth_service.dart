@@ -11,7 +11,6 @@ class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-
   Future<void> signUpUser({
     required String email,
     required String password,
@@ -84,13 +83,19 @@ class AuthService {
     await _auth.signOut();
   }
 
+
   Future<void> sendPasswordResetEmail({required String email}) async {
     try {
-      await _auth.sendPasswordResetEmail(email: email);
+      await FirebaseAuth.instance.sendPasswordResetEmail(
+        email: email.trim(),
+      );
+      print("Password reset email sent successfully!");
     } on FirebaseAuthException catch (e) {
-      throw e.code;
+      print("Firebase Auth Error: ${e.code} - ${e.message}");
+      rethrow;
     } catch (e) {
-      throw 'unknown-error';
+      print("Unexpected Error: $e");
+      rethrow;
     }
   }
 

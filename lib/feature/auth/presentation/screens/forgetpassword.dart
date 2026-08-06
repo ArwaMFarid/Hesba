@@ -106,26 +106,25 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                           if (context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text(
-                                  S.of(context).reset_link_sent,
-                                ),
+                                content: Text(S.of(context).reset_link_sent),
                                 backgroundColor: Colors.green,
                               ),
                             );
-
                             Navigator.pop(context);
                           }
                         } catch (errorCode) {
                           if (context.mounted) {
                             String message;
-                            switch (errorCode.toString()) {
-                              case 'invalid-email':
-                                message = S
-                                    .of(context)
-                                    .email_validation_invalid;
-                                break;
-                              default:
-                                message = S.of(context).unknownError;
+                            final err = errorCode.toString().toLowerCase();
+
+                            if (err.contains('user-not-found')) {
+                              message = 'هذا البريد الإلكتروني غير مسجل لدينا.';
+                            } else if (err.contains('invalid-email')) {
+                              message = S.of(context).email_validation_invalid;
+                            } else if (err.contains('channel-error') || err.contains('missing-email')) {
+                              message = S.of(context).enter_your_email;
+                            } else {
+                              message = S.of(context).unknownError;
                             }
 
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -156,7 +155,6 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                         : Text(S.of(context).reset_password),
                   ),
                 ),
-
                 const SizedBox(height: 20),
               ],
             ),
