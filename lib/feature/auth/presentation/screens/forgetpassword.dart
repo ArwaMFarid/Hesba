@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-
 import '../../../../generated/l10n.dart';
+import '../data/auth_service.dart';
 
 class ForgetPasswordScreen extends StatefulWidget {
-  static const String routeName = 'RegisterScreen';
+  static const String routeName = 'ForgetPasswordScreen';
   const ForgetPasswordScreen({super.key});
 
   @override
@@ -13,6 +13,9 @@ class ForgetPasswordScreen extends StatefulWidget {
 class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final _emailController = TextEditingController();
+  final AuthService _authService = AuthService();
+
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -42,7 +45,6 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
               children: [
                 const SizedBox(height: 20),
 
-                // Illustration Placeholder
                 Expanded(
                   child: Center(
                     child: Container(
@@ -62,17 +64,21 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
 
                 const SizedBox(height: 20),
 
-                // Email Input Field (Added to allow user to enter reset email)
+                // Email Input Field
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   decoration: InputDecoration(
                     hintText: S.of(context).enter_your_email,
-                    prefixIcon: Icon(Icons.email_outlined),
+                    prefixIcon: const Icon(Icons.email_outlined),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return S.of(context).email_validation_empty;
+                    }
+                    if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                        .hasMatch(value)) {
+                      return S.of(context).email_validation_invalid;
                     }
                     return null;
                   },
@@ -81,24 +87,77 @@ class _ForgetPasswordScreenState extends State<ForgetPasswordScreen> {
                 const SizedBox(height: 24),
 
                 // Reset Password Button
-                ElevatedButton(
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      // TODO: FirebaseAuth.instance.sendPasswordResetEmail(...)
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(S.of(context).reset_link_sent),
-                        ),
-                      );
-                    }
-                  },
-                  child: Text(S.of(context).reset_password),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: _isLoading
+                        ? null
+                        : () async {
+                      if (_formKey.currentState!.validate()) {
+                        setState(() {
+                          _isLoading = true;
+                        });
+
+                        try {
+                          await _authService.sendPasswordResetEmail(
+                            email: _emailController.text.trim(),
+                          );
+
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  S.of(context).reset_link_sent,
+                                ),
+                                backgroundColor: Colors.green,
+                              ),
+                            );
+
+                            Navigator.pop(context);
+                          }
+                        } catch (errorCode) {
+                          if (context.mounted) {
+                            String message;
+                            switch (errorCode.toString()) {
+                              case 'invalid-email':
+                                message = S
+                                    .of(context)
+                                    .email_validation_invalid;
+                                break;
+                              default:
+                                message = S.of(context).unknownError;
+                            }
+
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(message),
+                                backgroundColor: Colors.red,
+                              ),
+                            );
+                          }
+                        } finally {
+                          if (context.mounted) {
+                            setState(() {
+                              _isLoading = false;
+                            });
+                          }
+                        }
+                      }
+                    },
+                    child: _isLoading
+                        ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                        : Text(S.of(context).reset_password),
+                  ),
                 ),
 
                 const SizedBox(height: 20),
-
-
-
               ],
             ),
           ),

@@ -37,5 +37,13 @@
   "user_disabled": "This user account has been disabled.",
   "login_failed": "Login failed, please try again later.",
   "unknownError": "An unknown error occurred. Please try again later.",
-  "accountExistsWithDifferentCredential": "An account already exists with the same email address but different sign-in credentials."
+  "accountExistsWithDifferentCredential": "An account already exists with the same email address but different sign-in credentials.",
+  "forget_password_title": "Forgot Password",
+  "forget_password_question": "Forgot Password?",
+  "reset_password": "Reset Password",
+  "reset_link_sent": "A reset link has been sent to your email",
+  "enter_your_email": "Enter your email",
+  "email_validation_empty": "Please enter your email",
+  "email_validation_invalid": "Invalid email address",
+  "unknownError": "An unexpected error occurred, please try again later."
 }

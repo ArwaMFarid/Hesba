@@ -37,5 +37,13 @@
   "user_disabled": "تم تعطيل هذا الحساب.",
   "login_failed": "فشل تسجيل الدخول، يرجى المحاولة لاحقاً.",
   "unknownError": "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى لاحقاً.",
-  "accountExistsWithDifferentCredential": "هذا البريد الإلكتروني مرتبط بالفعل بحساب آخر باستخدام طريقة تسجيل دخول مختلفة."
+  "accountExistsWithDifferentCredential": "هذا البريد الإلكتروني مرتبط بالفعل بحساب آخر باستخدام طريقة تسجيل دخول مختلفة.",
+  "forget_password_title": "استعادة كلمة السر",
+  "forget_password_question": "نسيت كلمة السر؟",
+  "reset_password": "إعادة ضبط كلمة السر",
+  "reset_link_sent": "تم إرسال رابط إعادة الضبط إلى بريدك الإلكتروني",
+  "enter_your_email": "أدخل البريد الإلكتروني",
+  "email_validation_empty": "رجاءً أدخل البريد الإلكتروني",
+  "email_validation_invalid": "بريد إلكتروني غير صحيح",
+  "unknownError": "حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى لاحقاً."
 }

@@ -46,10 +46,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter your phone number",
     ),
     "forget_password_question": MessageLookupByLibrary.simpleMessage(
-      "Forget Password?",
+      "Forgot Password?",
     ),
     "forget_password_title": MessageLookupByLibrary.simpleMessage(
-      "Forget Password",
+      "Forgot Password",
     ),
     "get_started": MessageLookupByLibrary.simpleMessage("Get Started"),
     "invalid_email_or_password": MessageLookupByLibrary.simpleMessage(
@@ -100,13 +100,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "register": MessageLookupByLibrary.simpleMessage("Register"),
     "reset_link_sent": MessageLookupByLibrary.simpleMessage(
-      "Reset link has been sent to your email",
+      "A reset link has been sent to your email",
     ),
     "reset_password": MessageLookupByLibrary.simpleMessage("Reset Password"),
     "send_otp": MessageLookupByLibrary.simpleMessage("Send OTP"),
     "skip": MessageLookupByLibrary.simpleMessage("Skip"),
     "unknownError": MessageLookupByLibrary.simpleMessage(
-      "An unknown error occurred. Please try again later.",
+      "An unexpected error occurred, please try again later.",
     ),
     "user_disabled": MessageLookupByLibrary.simpleMessage(
       "This user account has been disabled.",

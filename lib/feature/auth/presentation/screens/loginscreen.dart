@@ -240,7 +240,19 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 // Login With Google Button
                 OutlinedButton(
-                 onPressed: null,
+                  onPressed: () async {
+                    final userCredential = await _authService.signInWithGoogle();
+
+                    if (userCredential != null) {
+                      print("Welcome: ${userCredential.user?.displayName}");
+
+                      if (context.mounted) {
+                        Navigator.of(context).pushReplacementNamed('/home');
+                      }
+                    } else {
+                      print("Sign in canceled or failed.");
+                    }
+                  },
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size(double.infinity, 56),
                     side: BorderSide(color: theme.colorScheme.primary, width: 1.5),

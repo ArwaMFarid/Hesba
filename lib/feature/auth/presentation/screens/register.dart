@@ -174,7 +174,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 userName: _nameController.text,
                               );
 
-                              if (context.mounted) {}
+                              if (context.mounted) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  const SnackBar(content: Text('Account created successfully!')),
+                                );
+                                Navigator.of(context).pushReplacementNamed('/Home');
+                              }
                             } catch (errorMessage) {
                               if (context.mounted) {
                                 ScaffoldMessenger.of(context).showSnackBar(

@@ -174,20 +174,20 @@ class S {
     );
   }
 
-  /// `Forget Password`
+  /// `Forgot Password`
   String get forget_password_title {
     return Intl.message(
-      'Forget Password',
+      'Forgot Password',
       name: 'forget_password_title',
       desc: '',
       args: [],
     );
   }
 
-  /// `Forget Password?`
+  /// `Forgot Password?`
   String get forget_password_question {
     return Intl.message(
-      'Forget Password?',
+      'Forgot Password?',
       name: 'forget_password_question',
       desc: '',
       args: [],
@@ -329,10 +329,10 @@ class S {
     );
   }
 
-  /// `Reset link has been sent to your email`
+  /// `A reset link has been sent to your email`
   String get reset_link_sent {
     return Intl.message(
-      'Reset link has been sent to your email',
+      'A reset link has been sent to your email',
       name: 'reset_link_sent',
       desc: '',
       args: [],
@@ -369,10 +369,10 @@ class S {
     );
   }
 
-  /// `An unknown error occurred. Please try again later.`
+  /// `An unexpected error occurred, please try again later.`
   String get unknownError {
     return Intl.message(
-      'An unknown error occurred. Please try again later.',
+      'An unexpected error occurred, please try again later.',
       name: 'unknownError',
       desc: '',
       args: [],
